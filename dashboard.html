@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StyleTrack - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initDashboard()">
+  <header>
+    <h1>StyleTrack Dashboard</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="suppliers.html">Suppliers</a>
+      <a href="sales.html">Sales</a>
+      <a href="reports.html">Reports</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Welcome, <span id="usernameSpan"></span> (<span id="roleSpan"></span>)</h2>
+    <div id="alerts"></div>
+
+    <div class="card-row">
+      <div class="card">
+        <h3>Inventory</h3>
+        <p>Manage clothing items, categories, and stock levels.</p>
+      </div>
+      <div class="card">
+        <h3>Suppliers</h3>
+        <p>Maintain supplier details and purchase orders.</p>
+      </div>
+      <div class="card">
+        <h3>Sales</h3>
+        <p>Record daily sales and generate invoices.</p>
+      </div>
+      <div class="card">
+        <h3>Reports</h3>
+        <p>View summary reports for inventory and sales.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script>
+    function initDashboard() {
+      requireLogin();
+      const role = getUserRole();
+      const username = localStorage.getItem("username") || "User";
+      document.getElementById("roleSpan").textContent = role;
+      document.getElementById("usernameSpan").textContent = username;
+      renderLowStockAlerts("alerts");
+    }
+  </script>
+</body>
+</html>

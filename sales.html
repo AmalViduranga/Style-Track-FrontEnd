@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StyleTrack - Sales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initSalesPage()">
+  <header>
+    <h1>StyleTrack Sales</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="suppliers.html">Suppliers</a>
+      <a href="sales.html">Sales</a>
+      <a href="reports.html">Reports</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Record Sales</h2>
+    <div id="alerts"></div>
+
+    <form onsubmit="recordSale(event)">
+      <label>Select Item</label>
+      <select id="saleItem"></select>
+
+      <label>Quantity</label>
+      <input type="number" id="saleQty" min="1" value="1">
+
+      <label>Date</label>
+      <input type="date" id="saleDate">
+
+      <button type="submit">Add Sale</button>
+    </form>
+
+    <h3 style="margin-top:20px;">Sales History</h3>
+    <div class="table-wrapper">
+      <table id="salesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="sales.js"></script>
+</body>
+</html>

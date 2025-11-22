@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StyleTrack - Suppliers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initSuppliersPage()">
+  <header>
+    <h1>StyleTrack Suppliers</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="suppliers.html">Suppliers</a>
+      <a href="sales.html">Sales</a>
+      <a href="reports.html">Reports</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Supplier Management</h2>
+
+    <h3>Add / Update Supplier</h3>
+    <form onsubmit="saveSupplier(event)">
+      <input type="hidden" id="supplierId">
+      <label>Name</label>
+      <input type="text" id="supplierName" required>
+      <label>Contact No</label>
+      <input type="text" id="supplierPhone">
+      <label>Email</label>
+      <input type="email" id="supplierEmail">
+      <label>Address</label>
+      <textarea id="supplierAddress" rows="2"></textarea>
+      <button type="submit">Save Supplier</button>
+    </form>
+
+    <h3 style="margin-top:20px;">Supplier List</h3>
+    <div class="table-wrapper">
+      <table id="supplierTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions (Admin)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="suppliers.js"></script>
+</body>
+</html>

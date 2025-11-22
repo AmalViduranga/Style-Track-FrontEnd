@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StyleTrack - Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initInventoryPage()">
+  <header>
+    <h1>StyleTrack Inventory</h1>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="suppliers.html">Suppliers</a>
+      <a href="sales.html">Sales</a>
+      <a href="reports.html">Reports</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Clothing Items</h2>
+    <div id="alerts"></div>
+
+    <h3>Add / Update Item</h3>
+    <form onsubmit="saveItem(event)">
+      <input type="hidden" id="itemId">
+      <label>Item Name</label>
+      <input type="text" id="itemName" required>
+      <label>Category</label>
+      <select id="itemCategory">
+        <option>Men</option>
+        <option>Women</option>
+        <option>Kids</option>
+      </select>
+      <label>Size</label>
+      <input type="text" id="itemSize" placeholder="S / M / L etc.">
+      <label>Color</label>
+      <input type="text" id="itemColor">
+      <label>Price</label>
+      <input type="number" id="itemPrice" step="0.01">
+      <label>Quantity</label>
+      <input type="number" id="itemQty">
+      <label>Minimum Qty (Alert Level)</label>
+      <input type="number" id="itemMinQty">
+      <button type="submit">Save Item</button>
+    </form>
+
+    <h3 style="margin-top:20px;">Current Stock</h3>
+    <div class="table-wrapper">
+      <table id="inventoryTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Cat.</th>
+            <th>Size</th>
+            <th>Color</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Min</th>
+            <th>Status</th>
+            <th>Actions (Admin)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="inventory.js"></script>
+</body>
+</html>
